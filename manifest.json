@@ -2,8 +2,7 @@
 "name": "FRL serviços - Manutenção Predial e Climatização",
 "short_name": "FRL serviços",
 "description": "Checklist e Relatório Técnico de Manutenção Predial, Reparos Gerais e Ar-Condicionado",
-"id": "./",
-"start_url": "./",
+"start_url": "./index.html",
 "scope": "./",
 "display": "standalone",
 "background_color": "#001E35",
@@ -11,7 +10,7 @@
 "orientation": "portrait",
 "icons": [
 {
-"src": "./icone.png",
+"src": "icone.png",
 "sizes": "192x192 512x512",
 "type": "image/png",
 "purpose": "any"
