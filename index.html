@@ -9,96 +9,11 @@
     <!-- PWA & Favicon -->
     <link rel="icon" type="image/png" href="icone.png">
     <link rel="apple-touch-icon" href="icone.png">
-    <link rel="manifest" id="dynamicManifestLink" href="manifest.json">
+    <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#001E35">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="FRL serviços">
-
-    <!-- Gerador Automático de Ícone PNG 512x512 usando a Logo Oficial (icone.png / ícone.png) -->
-    <script>
-        (function setupDynamicPwaManifest() {
-            const baseHref = window.location.href.split('?')[0].split('#')[0];
-            const scopeHref = baseHref.substring(0, baseHref.lastIndexOf('/') + 1);
-
-            function applyManifestWithPng(pngDataUrl) {
-                try {
-                    const manifestObj = {
-                        name: 'FRL serviços - Manutenção Predial e Climatização',
-                        short_name: 'FRL serviços',
-                        description: 'Checklist e Relatório Técnico de Manutenção Predial e Ar-Condicionado',
-                        id: baseHref,
-                        start_url: baseHref,
-                        scope: scopeHref,
-                        display: 'standalone',
-                        background_color: '#001E35',
-                        theme_color: '#001E35',
-                        orientation: 'portrait',
-                        icons: [
-                            { src: pngDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any' },
-                            { src: pngDataUrl, sizes: '192x192', type: 'image/png', purpose: 'any' }
-                        ]
-                    };
-                    const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-                    const manifestUrl = URL.createObjectURL(blob);
-                    const linkEl = document.getElementById('dynamicManifestLink');
-                    if (linkEl) linkEl.setAttribute('href', manifestUrl);
-                } catch (err) {
-                    console.warn('Fallback para manifest.json estático:', err);
-                }
-            }
-
-            function buildFallbackCanvas() {
-                const canvas = document.createElement('canvas');
-                canvas.width = 512;
-                canvas.height = 512;
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#001E35';
-                ctx.fillRect(0, 0, 512, 512);
-                ctx.fillStyle = '#FFFFFF';
-                ctx.font = '900 175px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText('FRL', 256, 225);
-                ctx.fillStyle = '#38BDF8';
-                ctx.font = '700 44px sans-serif';
-                ctx.fillText('SERVIÇOS', 256, 335);
-                applyManifestWithPng(canvas.toDataURL('image/png'));
-            }
-
-            // Tenta carregar icone.png (sem acento) e, se falhar, tenta ícone.png (com acento)
-            const candidates = ['./icone.png', './%C3%ADcone.png'];
-            let idx = 0;
-
-            function tryLoadLogo() {
-                if (idx >= candidates.length) {
-                    buildFallbackCanvas();
-                    return;
-                }
-                const img = new Image();
-                img.crossOrigin = 'anonymous';
-                img.onload = function () {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = 512;
-                    canvas.height = 512;
-                    const ctx = canvas.getContext('2d');
-                    // Fundo branco limpo para destacar a engrenagem e a chave
-                    ctx.fillStyle = '#FFFFFF';
-                    ctx.fillRect(0, 0, 512, 512);
-                    const pad = 28;
-                    ctx.drawImage(img, pad, pad, 512 - pad * 2, 512 - pad * 2);
-                    applyManifestWithPng(canvas.toDataURL('image/png'));
-                };
-                img.onerror = function () {
-                    idx++;
-                    tryLoadLogo();
-                };
-                img.src = candidates[idx] + '?v=' + Date.now();
-            }
-
-            tryLoadLogo();
-        })();
-    </script>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -251,7 +166,7 @@
                     </svg>
                 </button>
 
-                <img src="icone.png" alt="FRL Serviços" class="w-9 h-9 object-contain bg-white p-0.5 rounded-xl shadow-md border border-sky-400/30" id="headerLogoImg" onerror="handleLogoError(this)">
+                <img src="icone.png" alt="FRL Serviços" class="w-10 h-10 object-cover rounded-xl shadow-md border border-sky-400/30" id="headerLogoImg" onerror="handleLogoError(this)">
                 <div>
                     <h1 class="text-base font-bold tracking-wide leading-tight text-white">FRL serviços</h1>
                     <p class="text-[11px] text-sky-200 font-medium">Manutenção Predial & Climatização</p>
