@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="pt-BR" class="h-full bg-slate-50">
 <head>
@@ -113,17 +113,19 @@
 
             <nav class="p-3 space-y-1 overflow-y-auto max-h-[calc(100vh-140px)]">
                 <p class="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-sky-400">Identificação</p>
-                <button type="button" onclick="navigateToSection('sec-cliente')" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-200 hover:bg-navy-800 hover:text-white transition-all text-left">
-                    <span>🏢</span><span>Dados do Cliente</span>
+                <button type="button" onclick="navigateToSection('sec-cliente', 'cliente')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-200 hover:bg-navy-800 hover:text-white transition-all text-left">
+                    <span class="flex items-center gap-2.5"><span>🏢</span><span>Dados do Cliente</span></span>
+                    <span id="drawerBadge_cliente" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-slate-400">Oculto</span>
                 </button>
-                <button type="button" onclick="navigateToSection('sec-local')" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-200 hover:bg-navy-800 hover:text-white transition-all text-left">
-                    <span>📍</span><span>Local / Atendimento</span>
+                <button type="button" onclick="navigateToSection('sec-local', 'local')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-200 hover:bg-navy-800 hover:text-white transition-all text-left">
+                    <span class="flex items-center gap-2.5"><span>📍</span><span>Local / Atendimento</span></span>
+                    <span id="drawerBadge_local" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-slate-400">Oculto</span>
                 </button>
 
                 <p class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-sky-400">Categorias de Serviços</p>
                 <button type="button" onclick="navigateToCategory('eletrica')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-white hover:bg-navy-800 transition-all text-left">
                     <span class="flex items-center gap-2"><span>⚡</span><span>Elétrica Predial</span></span>
-                    <span id="drawerBadge_eletrica" class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Ativo</span>
+                    <span id="drawerBadge_eletrica" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-slate-400">Oculto</span>
                 </button>
                 <button type="button" onclick="navigateToCategory('hidraulica')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-white hover:bg-navy-800 transition-all text-left">
                     <span class="flex items-center gap-2"><span>🚰</span><span>Hidráulica</span></span>
@@ -143,14 +145,15 @@
                 </button>
 
                 <p class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-sky-400">Finalização</p>
-                <button type="button" onclick="navigateToSection('sec-encerramento')" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-200 hover:bg-navy-800 hover:text-white transition-all text-left">
-                    <span>✍️</span><span>Assinaturas & PDF Geral</span>
+                <button type="button" onclick="navigateToSection('sec-encerramento', 'encerramento')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-200 hover:bg-navy-800 hover:text-white transition-all text-left">
+                    <span class="flex items-center gap-2.5"><span>✍️</span><span>Encerramento & Assinaturas</span></span>
+                    <span id="drawerBadge_encerramento" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-slate-400">Oculto</span>
                 </button>
             </nav>
         </div>
 
         <div class="p-4 border-t border-navy-800 text-[11px] text-sky-200/70">
-            <p>Dica: Ao tocar em uma categoria no menu, ela é ativada automaticamente.</p>
+            <p>Dica: Ao tocar em uma seção ou categoria no menu, ela é ativada automaticamente.</p>
         </div>
     </aside>
 
@@ -183,20 +186,31 @@
     </header>
 
     <!-- CONTEÚDO PRINCIPAL (FORMULÁRIO DE CHECKLIST) -->
-    <main class="flex-grow max-w-3xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
+    <main class="flex-grow max-w-3xl w-full mx-auto px-3 sm:px-6 py-3.5 space-y-2.5">
         
-        <form id="checklistForm" onsubmit="event.preventDefault(); openPdfModal('ALL');" class="space-y-6">
+        <form id="checklistForm" onsubmit="event.preventDefault(); openPdfModal('ALL');" class="space-y-2.5">
 
             <!-- SEÇÃO 1: DADOS DO EMPREENDIMENTO / CLIENTE -->
-            <section id="sec-cliente" class="scroll-mt-20 bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
-                <div class="flex items-center space-x-2 border-b border-slate-100 pb-3">
-                    <div class="p-2 bg-sky-50 text-sky-600 rounded-lg">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            <section id="sec-cliente" class="scroll-mt-20 bg-white rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 shadow-sm border border-slate-200/80 transition-all">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2.5 min-w-0">
+                        <div class="p-2 bg-sky-50 text-sky-600 rounded-xl shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                            <h2 class="font-bold text-slate-800 text-sm sm:text-base uppercase tracking-wide leading-tight truncate">Dados do Empreendimento / Cliente</h2>
+                            <p id="statusHint_cliente" class="text-[11px] text-slate-400 leading-tight truncate">Minimizado — ative a chave para preencher</p>
+                        </div>
                     </div>
-                    <h2 class="font-bold text-slate-800 text-sm sm:text-base uppercase tracking-wider">Dados do Empreendimento / Cliente</h2>
+
+                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                        <input type="checkbox" id="toggle_cliente" class="sr-only peer" onchange="toggleCategorySection('cliente', this.checked)">
+                        <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-sky-400 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-600"></div>
+                        <span class="ml-2 text-xs font-bold text-slate-700 hidden sm:inline">Habilitar</span>
+                    </label>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div id="content_cliente" class="hidden mt-3.5 pt-3.5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Cliente / Empresa</label>
                         <input type="text" id="cliente" placeholder="Ex: Petrobras Macaé / Condomínio Solar" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
@@ -221,76 +235,89 @@
             </section>
 
             <!-- SEÇÃO 2: DADOS DO LOCAL / AMBIENTE OU EQUIPAMENTO -->
-            <section id="sec-local" class="scroll-mt-20 bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
-                <div class="flex items-center space-x-2 border-b border-slate-100 pb-3">
-                    <div class="p-2 bg-sky-50 text-sky-600 rounded-lg">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <section id="sec-local" class="scroll-mt-20 bg-white rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 shadow-sm border border-slate-200/80 transition-all">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2.5 min-w-0">
+                        <div class="p-2 bg-sky-50 text-sky-600 rounded-xl shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                            <h2 class="font-bold text-slate-800 text-sm sm:text-base uppercase tracking-wide leading-tight truncate">Identificação do Local / Setor / Equipamento</h2>
+                            <p id="statusHint_local" class="text-[11px] text-slate-400 leading-tight truncate">Minimizado — ative a chave para preencher</p>
+                        </div>
                     </div>
-                    <h2 class="font-bold text-slate-800 text-sm sm:text-base uppercase tracking-wider">Identificação do Local / Setor / Equipamento</h2>
+
+                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                        <input type="checkbox" id="toggle_local" class="sr-only peer" onchange="toggleCategorySection('local', this.checked)">
+                        <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-sky-400 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-600"></div>
+                        <span class="ml-2 text-xs font-bold text-slate-700 hidden sm:inline">Habilitar</span>
+                    </label>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Setor / Sala / Bloco</label>
-                        <input type="text" id="numeroSala" placeholder="Ex: Bloco B - Sala 102 / Recepção" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
+                <div id="content_local" class="hidden mt-3.5 pt-3.5 border-t border-slate-100 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Setor / Sala / Bloco</label>
+                            <input type="text" id="numeroSala" placeholder="Ex: Bloco B - Sala 102 / Recepção" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">TAG / Patrimônio (Opcional)</label>
+                            <input type="text" id="tag" placeholder="Ex: PRED-EL-04 / ACJ-01" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Tipo de Atendimento</label>
+                            <select id="tipoAtendimento" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
+                                <option value="Manutenção Preventiva Predial">Manutenção Preventiva Predial</option>
+                                <option value="Manutenção Corretiva / Reparos">Manutenção Corretiva / Reparos</option>
+                                <option value="Instalação / Montagem">Instalação / Montagem</option>
+                                <option value="Manutenção Predial + Climatização">Manutenção Predial + Climatização</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Equipamento / Item Principal</label>
+                            <input type="text" id="equipamento" placeholder="Ex: Quadro Elétrico / Banheiro / Split 12k" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">TAG / Patrimônio (Opcional)</label>
-                        <input type="text" id="tag" placeholder="Ex: PRED-EL-04 / ACJ-01" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all font-mono">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Tipo de Atendimento</label>
-                        <select id="tipoAtendimento" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
-                            <option value="Manutenção Preventiva Predial">Manutenção Preventiva Predial</option>
-                            <option value="Manutenção Corretiva / Reparos">Manutenção Corretiva / Reparos</option>
-                            <option value="Instalação / Montagem">Instalação / Montagem</option>
-                            <option value="Manutenção Predial + Climatização">Manutenção Predial + Climatização</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Equipamento / Item Principal</label>
-                        <input type="text" id="equipamento" placeholder="Ex: Quadro Elétrico / Banheiro / Split 12k" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
-                    </div>
-                </div>
 
-                <!-- Foto Geral do Local / Identificação -->
-                <div class="pt-3 border-t border-slate-100">
-                    <div class="flex items-center justify-between mb-2">
-                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Foto Geral do Local / Etiqueta (Opcional)</label>
-                        <button type="button" id="removeTagPhotoBtn" onclick="removeTagPhoto()" class="hidden text-xs font-bold text-red-600 hover:underline">Remover foto</button>
-                    </div>
-                    <div class="flex items-center justify-center w-full">
-                        <label id="tagPhotoBox" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-slate-300 rounded-2xl cursor-pointer bg-slate-50 hover:bg-slate-100/80 transition-all text-center p-3 relative overflow-hidden">
-                            <div id="tagPhotoPlaceholder" class="flex flex-col items-center justify-center">
-                                <svg class="w-8 h-8 text-slate-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h0.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                <span class="text-xs font-semibold text-slate-600">Tirar Foto ou Anexar Imagem</span>
-                                <span class="text-[10px] text-slate-400 mt-0.5">Registro panorâmico do ambiente ou placa de identificação</span>
-                            </div>
-                            <img id="tagPhotoPreview" class="hidden absolute inset-0 w-full h-full object-cover" alt="Prévia da foto do local">
-                            <input type="file" id="tagPhotoInput" accept="image/*" capture="environment" class="hidden" onchange="previewTagPhoto(this)">
-                        </label>
+                    <!-- Foto Geral do Local / Identificação -->
+                    <div class="pt-3 border-t border-slate-100">
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Foto Geral do Local / Etiqueta (Opcional)</label>
+                            <button type="button" id="removeTagPhotoBtn" onclick="removeTagPhoto()" class="hidden text-xs font-bold text-red-600 hover:underline">Remover foto</button>
+                        </div>
+                        <div class="flex items-center justify-center w-full">
+                            <label id="tagPhotoBox" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-slate-300 rounded-2xl cursor-pointer bg-slate-50 hover:bg-slate-100/80 transition-all text-center p-3 relative overflow-hidden">
+                                <div id="tagPhotoPlaceholder" class="flex flex-col items-center justify-center">
+                                    <svg class="w-8 h-8 text-slate-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h0.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                    <span class="text-xs font-semibold text-slate-600">Tirar Foto ou Anexar Imagem</span>
+                                    <span class="text-[10px] text-slate-400 mt-0.5">Registro panorâmico do ambiente ou placa de identificação</span>
+                                </div>
+                                <img id="tagPhotoPreview" class="hidden absolute inset-0 w-full h-full object-cover" alt="Prévia da foto do local">
+                                <input type="file" id="tagPhotoInput" accept="image/*" capture="environment" class="hidden" onchange="previewTagPhoto(this)">
+                            </label>
+                        </div>
                     </div>
                 </div>
             </section>
 
             <!-- CONTAINER DAS 4 CATEGORIAS PREDIAIS COM CHAVE INDIVIDUAL + BOTÃO PDF INDIVIDUAL -->
-            <div id="predialCategoriesWrapper" class="space-y-6">
+            <div id="predialCategoriesWrapper" class="space-y-2.5">
                 <!-- Gerado dinamicamente via JavaScript -->
             </div>
 
             <!-- SEÇÃO: ITEM O) INSTALAÇÃO, MANUTENÇÃO E HIGIENIZAÇÃO DE AR-CONDICIONADO (EXPANSÍVEL) -->
-            <section id="sec-cat-hvac" class="scroll-mt-20 bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+            <section id="sec-cat-hvac" class="scroll-mt-20 bg-white rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 shadow-sm border border-slate-200/80 transition-all">
                 <div class="flex items-center justify-between gap-3">
-                    <div class="flex items-center space-x-2.5">
-                        <div class="p-2 bg-cyan-50 text-cyan-600 rounded-lg text-lg leading-none">
+                    <div class="flex items-center space-x-2.5 min-w-0">
+                        <div class="p-2 bg-cyan-50 text-cyan-600 rounded-xl text-lg leading-none shrink-0">
                             ❄️
                         </div>
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-bold bg-cyan-100 text-cyan-800 px-2 py-0.5 rounded uppercase">Item O</span>
-                                <h2 class="font-bold text-slate-800 text-sm sm:text-base uppercase tracking-wider">Ar-Condicionado (HVAC)</h2>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] font-bold bg-cyan-100 text-cyan-800 px-1.5 py-0.5 rounded uppercase shrink-0">Item O</span>
+                                <h2 class="font-bold text-slate-800 text-sm sm:text-base uppercase tracking-wide leading-tight truncate">Ar-Condicionado (HVAC)</h2>
                             </div>
-                            <p class="text-xs text-slate-500">Instalação, Manutenção Preventiva e Higienização</p>
+                            <p id="statusHint_hvac" class="text-[11px] text-slate-400 leading-tight truncate">Instalação, Manutenção e Higienização</p>
                         </div>
                     </div>
 
@@ -302,12 +329,10 @@
                     </label>
                 </div>
 
-                <!-- Conteúdo Expansível de Ar-Condicionado -->
-                <div id="content_hvac" class="hidden pt-4 border-t border-slate-100 space-y-6">
-                    
-                    <!-- Dados Técnicos do Equipamento HVAC -->
-                    <div class="bg-cyan-50/50 p-4 rounded-2xl border border-cyan-100 space-y-3">
-                        <h3 class="font-bold text-cyan-900 text-xs uppercase tracking-wider">Dados Técnicos do Ar-Condicionado</h3>
+                <!-- Conteúdo Expansível de Ar-Condicionado (Minimizado quando desabilitado) -->
+                <div id="content_hvac" class="hidden mt-3.5 pt-3.5 border-t border-slate-100 space-y-6">
+                    <div class="bg-cyan-50/60 p-3.5 rounded-2xl border border-cyan-100 space-y-3">
+                        <h3 class="text-xs font-bold text-cyan-900 uppercase tracking-wider">Dados Técnicos do Equipamento HVAC</h3>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-[11px] font-semibold text-slate-600 uppercase mb-1">Modelo / Marca</label>
@@ -362,38 +387,51 @@
             </section>
 
             <!-- SEÇÃO 5: RESPONSÁVEIS, DATA E OBSERVAÇÕES GERAIS -->
-            <section id="sec-encerramento" class="scroll-mt-20 bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
-                <div class="flex items-center space-x-2 border-b border-slate-100 pb-3">
-                    <div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <section id="sec-encerramento" class="scroll-mt-20 bg-white rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 shadow-sm border border-slate-200/80 transition-all">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2.5 min-w-0">
+                        <div class="p-2 bg-emerald-50 text-emerald-600 rounded-xl shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                            <h2 class="font-bold text-slate-800 text-sm sm:text-base uppercase tracking-wide leading-tight truncate">Encerramento & Assinaturas</h2>
+                            <p id="statusHint_encerramento" class="text-[11px] text-slate-400 leading-tight truncate">Minimizado — ative a chave para preencher</p>
+                        </div>
                     </div>
-                    <h2 class="font-bold text-slate-800 text-sm sm:text-base uppercase tracking-wider">Encerramento & Assinaturas</h2>
+
+                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                        <input type="checkbox" id="toggle_encerramento" class="sr-only peer" onchange="toggleCategorySection('encerramento', this.checked)">
+                        <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-emerald-400 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                        <span class="ml-2 text-xs font-bold text-slate-700 hidden sm:inline">Habilitar</span>
+                    </label>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Data do Atendimento</label>
-                        <input type="date" id="dataManutencao" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
+                <div id="content_encerramento" class="hidden mt-3.5 pt-3.5 border-t border-slate-100 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Data do Atendimento</label>
+                            <input type="date" id="dataManutencao" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Nome do Técnico</label>
+                            <input type="text" id="nomeTecnico" placeholder="Ex: João Souza" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Nome do Cliente / Fiscal</label>
+                            <input type="text" id="nomeCliente" placeholder="Ex: Maria Oliveira" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Nome do Técnico</label>
-                        <input type="text" id="nomeTecnico" placeholder="Ex: João Souza" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Nome do Cliente / Fiscal</label>
-                        <input type="text" id="nomeCliente" placeholder="Ex: Maria Oliveira" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
-                    </div>
-                </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Observações Técnicas Gerais</label>
-                    <textarea id="observacoesGerais" rows="3" placeholder="Adicione detalhes sobre materiais utilizados, peças substituídas, pendências ou recomendações ao cliente..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all"></textarea>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Observações Técnicas Gerais</label>
+                        <textarea id="observacoesGerais" rows="3" placeholder="Adicione detalhes sobre materiais utilizados, peças substituídas, pendências ou recomendações ao cliente..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all"></textarea>
+                    </div>
                 </div>
             </section>
 
             <!-- BOTÃO GERAR RELATÓRIO PDF COMPLETO (TODAS AS CATEGORIAS ATIVAS) -->
-            <div class="pt-2">
-                <button type="submit" class="w-full py-4 bg-navy-900 hover:bg-navy-800 active:bg-slate-900 text-white font-bold text-sm sm:text-base rounded-2xl shadow-xl flex items-center justify-center space-x-2 transition-all duration-200 transform active:scale-[0.99]">
+            <div class="pt-1.5">
+                <button type="submit" class="w-full py-3.5 bg-navy-900 hover:bg-navy-800 active:bg-slate-900 text-white font-bold text-sm sm:text-base rounded-2xl shadow-xl flex items-center justify-center space-x-2 transition-all duration-200 transform active:scale-[0.99]">
                     <svg class="w-6 h-6 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     <span>GERAR RELATÓRIO PDF COMPLETO (TODAS CATEGORIAS)</span>
                 </button>
@@ -498,7 +536,7 @@
                 title: "Elétrica Predial",
                 subtitle: "Instalações elétricas, lâmpadas, luminárias e interruptores",
                 icon: "⚡",
-                defaultOpen: true,
+                defaultOpen: false,
                 accentBg: "bg-amber-50",
                 accentText: "text-amber-700",
                 accentBorder: "border-amber-200",
@@ -658,20 +696,33 @@
 
         // FUNÇÕES DO MENU HAMBÚRGUER LATERAL
         function openSideDrawer() {
-            document.getElementById('sideDrawerOverlay').classList.remove('hidden');
-            document.getElementById('sideDrawer').classList.remove('-translate-x-full');
+            const overlay = document.getElementById('sideDrawerOverlay');
+            const drawer = document.getElementById('sideDrawer');
+            if (overlay) overlay.classList.remove('hidden');
+            if (drawer) drawer.classList.remove('-translate-x-full');
         }
 
         function closeSideDrawer() {
-            document.getElementById('sideDrawerOverlay').classList.add('hidden');
-            document.getElementById('sideDrawer').classList.add('-translate-x-full');
+            const overlay = document.getElementById('sideDrawerOverlay');
+            const drawer = document.getElementById('sideDrawer');
+            if (drawer) drawer.classList.add('-translate-x-full');
+            if (overlay) overlay.classList.add('hidden');
         }
 
-        function navigateToSection(sectionId) {
+        function navigateToSection(sectionId, toggleKey) {
             closeSideDrawer();
+            if (toggleKey) {
+                const toggle = document.getElementById(`toggle_${toggleKey}`);
+                if (toggle && !toggle.checked) {
+                    toggle.checked = true;
+                    toggleCategorySection(toggleKey, true);
+                }
+            }
             const el = document.getElementById(sectionId);
             if (el) {
-                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                setTimeout(() => {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 80);
             }
         }
 
@@ -690,15 +741,24 @@
             }
         }
 
-        // Mostra/Oculta qualquer categoria via Chave (Toggle) e atualiza badge no Menu Hambúrguer
+        // Minimiza/Expande qualquer seção via Chave (Toggle) e sincroniza badge no Menu Hambúrguer
         function toggleCategorySection(catId, isChecked) {
             const contentBox = document.getElementById(`content_${catId}`);
             const badge = document.getElementById(`drawerBadge_${catId}`);
+            const hint = document.getElementById(`statusHint_${catId}`);
+
             if (contentBox) {
                 if (isChecked) {
                     contentBox.classList.remove('hidden');
                 } else {
                     contentBox.classList.add('hidden');
+                }
+            }
+            if (hint && ['cliente', 'local', 'encerramento'].includes(catId)) {
+                if (isChecked) {
+                    hint.classList.add('hidden');
+                } else {
+                    hint.classList.remove('hidden');
                 }
             }
             if (badge) {
@@ -777,15 +837,15 @@
                 });
 
                 const sectionHtml = `
-                    <section id="sec-cat-${cat.id}" class="scroll-mt-20 bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+                    <section id="sec-cat-${cat.id}" class="scroll-mt-20 bg-white rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 shadow-sm border border-slate-200/80 transition-all">
                         <div class="flex items-center justify-between gap-3">
-                            <div class="flex items-center space-x-2.5">
-                                <div class="p-2 ${cat.accentBg} ${cat.accentText} rounded-lg text-lg leading-none">
+                            <div class="flex items-center space-x-2.5 min-w-0">
+                                <div class="p-2 ${cat.accentBg} ${cat.accentText} rounded-xl text-lg leading-none shrink-0">
                                     ${cat.icon}
                                 </div>
-                                <div>
-                                    <h2 class="font-bold text-slate-800 text-sm sm:text-base uppercase tracking-wider">${cat.title}</h2>
-                                    <p class="text-xs text-slate-500">${cat.subtitle}</p>
+                                <div class="min-w-0">
+                                    <h2 class="font-bold text-slate-800 text-sm sm:text-base uppercase tracking-wide leading-tight truncate">${cat.title}</h2>
+                                    <p class="text-[11px] text-slate-400 leading-tight truncate">${cat.subtitle}</p>
                                 </div>
                             </div>
 
@@ -797,7 +857,7 @@
                             </label>
                         </div>
 
-                        <div id="content_${cat.id}" class="${cat.defaultOpen ? '' : 'hidden'} pt-4 border-t border-slate-100 space-y-4">
+                        <div id="content_${cat.id}" class="${cat.defaultOpen ? '' : 'hidden'} mt-3.5 pt-3.5 border-t border-slate-100 space-y-4">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs text-slate-500">Marque os itens executados nesta categoria:</span>
                                 <span id="progress_${cat.id}" class="text-xs font-bold ${cat.accentText} ${cat.accentBg} px-2.5 py-1 rounded-full border ${cat.accentBorder}">0 / ${cat.tasks.length} Verificados</span>
@@ -1051,6 +1111,10 @@
 
         // ABRE O MODAL COM A PRÉ-VISUALIZAÇÃO DO PDF (INDIVIDUAL POR CATEGORIA OU COMPLETO)
         function openPdfModal(scope = 'ALL') {
+            const showCliente = document.getElementById('toggle_cliente')?.checked ?? false;
+            const showLocal = document.getElementById('toggle_local')?.checked ?? false;
+            const showEncerramento = document.getElementById('toggle_encerramento')?.checked ?? false;
+
             const cliente = document.getElementById('cliente').value || '-';
             const telefone = document.getElementById('telefone').value || '-';
             const endereco = document.getElementById('endereco').value || '-';
@@ -1265,25 +1329,7 @@
                 </div>
             ` : '';
 
-            const reportEl = document.getElementById('pdfReportElement');
-            reportEl.innerHTML = `
-                <!-- CABEÇALHO OFICIAL FRL SERVIÇOS -->
-                <table style="width: 100%; border-bottom: 2px solid #002B49; padding-bottom: 8px; margin-bottom: 12px; border-collapse: collapse;">
-                    <tr>
-                        <td style="vertical-align: top;">
-                            <h1 style="font-size: 20px; font-weight: bold; color: #002B49; margin: 0; line-height: 1;">FRL SERVIÇOS</h1>
-                            <p style="font-size: 9px; color: #475569; margin: 3px 0 0 0;">CNPJ: 58.475.400/0001-33</p>
-                            <p style="font-size: 9px; color: #475569; margin: 1px 0 0 0;">EST. Antônio Guimarães Mosqueira Nº1301 - Parque Atlântico, Macaé-RJ</p>
-                            <p style="font-size: 9px; color: #475569; margin: 1px 0 0 0;">TEL: (22) 99961-5971 | E-mail: admfrservicos@gmail.com</p>
-                        </td>
-                        <td style="vertical-align: top; text-align: right; width: 195px;">
-                            <span style="font-size: 9px; font-weight: bold; background-color: #002B49; color: #ffffff; padding: 4px 8px; border-radius: 4px; display: inline-block;">${reportBadgeTitle}</span>
-                            <p style="font-size: 9px; color: #334155; font-weight: bold; margin: 5px 0 0 0;">OS: ${numeroOs}</p>
-                            <p style="font-size: 9px; color: #64748b; margin: 2px 0 0 0;">DATA: ${dataManutencao}</p>
-                        </td>
-                    </tr>
-                </table>
-
+            const clienteSectionPdfHtml = showCliente ? `
                 <!-- DADOS DO EMPREENDIMENTO -->
                 <div style="background-color: #f1f5f9; padding: 8px 10px; border-radius: 4px; margin-bottom: 10px; border-left: 4px solid #002B49;">
                     <h2 style="font-size: 10px; font-weight: bold; color: #002B49; margin: 0 0 4px 0; text-transform: uppercase;">DADOS DO EMPREENDIMENTO / CLIENTE</h2>
@@ -1298,7 +1344,9 @@
                         </tr>
                     </table>
                 </div>
+            ` : '';
 
+            const localSectionPdfHtml = showLocal ? `
                 <!-- IDENTIFICAÇÃO DO LOCAL / ATENDIMENTO -->
                 <div style="background-color: #f1f5f9; padding: 8px 10px; border-radius: 4px; margin-bottom: 12px; border-left: 4px solid #0284c7;">
                     <h2 style="font-size: 10px; font-weight: bold; color: #0284c7; margin: 0 0 4px 0; text-transform: uppercase;">IDENTIFICAÇÃO DO LOCAL / ATENDIMENTO</h2>
@@ -1325,13 +1373,9 @@
                         </tr>
                     </table>
                 </div>
+            ` : '';
 
-                ${predialTablesHtml}
-
-                ${hvacSectionHtml}
-
-                ${totalOrcamentoHtml}
-
+            const encerramentoSectionPdfHtml = showEncerramento ? `
                 <!-- OBSERVAÇÕES GERAIS -->
                 <div style="border: 1px solid #cbd5e1; padding: 8px; border-radius: 4px; background-color: #ffffff; margin-bottom: 12px;">
                     <strong style="font-size: 9.5px; color: #002B49;">OBSERVAÇÕES TÉCNICAS GERAIS:</strong>
@@ -1355,6 +1399,38 @@
                         </tr>
                     </table>
                 </div>
+            ` : '';
+
+            const reportEl = document.getElementById('pdfReportElement');
+            reportEl.innerHTML = `
+                <!-- CABEÇALHO OFICIAL FRL SERVIÇOS -->
+                <table style="width: 100%; border-bottom: 2px solid #002B49; padding-bottom: 8px; margin-bottom: 12px; border-collapse: collapse;">
+                    <tr>
+                        <td style="vertical-align: top;">
+                            <h1 style="font-size: 20px; font-weight: bold; color: #002B49; margin: 0; line-height: 1;">FRL SERVIÇOS</h1>
+                            <p style="font-size: 9px; color: #475569; margin: 3px 0 0 0;">CNPJ: 58.475.400/0001-33</p>
+                            <p style="font-size: 9px; color: #475569; margin: 1px 0 0 0;">EST. Antônio Guimarães Mosqueira Nº1301 - Parque Atlântico, Macaé-RJ</p>
+                            <p style="font-size: 9px; color: #475569; margin: 1px 0 0 0;">TEL: (22) 99961-5971 | E-mail: admfrservicos@gmail.com</p>
+                        </td>
+                        <td style="vertical-align: top; text-align: right; width: 195px;">
+                            <span style="font-size: 9px; font-weight: bold; background-color: #002B49; color: #ffffff; padding: 4px 8px; border-radius: 4px; display: inline-block;">${reportBadgeTitle}</span>
+                            ${showCliente ? `<p style="font-size: 9px; color: #334155; font-weight: bold; margin: 5px 0 0 0;">OS: ${numeroOs}</p>` : ''}
+                            ${showEncerramento ? `<p style="font-size: 9px; color: #64748b; margin: 2px 0 0 0;">DATA: ${dataManutencao}</p>` : ''}
+                        </td>
+                    </tr>
+                </table>
+
+                ${clienteSectionPdfHtml}
+
+                ${localSectionPdfHtml}
+
+                ${predialTablesHtml}
+
+                ${hvacSectionHtml}
+
+                ${totalOrcamentoHtml}
+
+                ${encerramentoSectionPdfHtml}
 
                 <!-- RODAPÉ DO PDF -->
                 <div style="text-align: center; border-top: 1px solid #e2e8f0; padding-top: 6px; font-size: 8px; color: #94a3b8;">
@@ -1401,4 +1477,3 @@
     </script>
 </body>
 </html>
-```
