@@ -841,138 +841,9 @@
             }
         }
 
-        function removeTagPhoto() {
-            tagPhotoBase64 = null;
-            document.getElementById('tagPhotoInput').value = '';
-            document.getElementById('tagPhotoPreview').classList.add('hidden');
-            document.getElementById('tagPhotoPlaceholder').classList.remove('hidden');
-            document.getElementById('removeTagPhotoBtn').classList.add('hidden');
-        }
-
-        function handleItemPhoto(section, index, input) {
-            if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    if (section === 'predial') {
-                        predialPhotos[index] = e.target.result;
-                    } else if (section === 'maint') {
-                        maintPhotos[index] = e.target.result;
-                    } else {
-                        instPhotos[index] = e.target.result;
-                    }
-                    document.getElementById(`${section}PhotoPreview_${index}`).src = e.target.result;
-                    document.getElementById(`${section}PhotoPreviewContainer_${index}`).classList.remove('hidden');
-                };
-                reader.readAsDataURL(input.files[0]);
-            }
-        }
-
         function removeItemPhoto(section, index) {
-            if (section === 'predial') {
-                delete predialPhotos[index];
-            } else if (section === 'maint') {
-                delete maintPhotos[index];
-            } else {
-                delete instPhotos[index];
-            }
-            document.getElementById(`${section}PhotoPreviewContainer_${index}`).classList.add('hidden');
-        }
-
-        function handleInstallClick() {
-            if (window.deferredPwaPrompt) {
-                window.deferredPwaPrompt.prompt();
-                window.deferredPwaPrompt.userChoice.then(() => {
-                    window.deferredPwaPrompt = null;
-                });
-            } else {
-                document.getElementById('installModal').classList.remove('hidden');
-            }
-        }
-
-        function closeInstallModal() {
-            document.getElementById('installModal').classList.add('hidden');
-        }
-
-        function showCustomAlert(msg) {
-            document.getElementById('customAlertMessage').innerText = msg;
-            document.getElementById('customAlertModal').classList.remove('hidden');
-        }
-
-        function closeCustomAlert() {
-            document.getElementById('customAlertModal').classList.add('hidden');
-        }
-
-        let currentPdfScopeLabel = 'Completo';
-
-        function openPdfModal(scope = 'ALL') {
-            const showCliente = document.getElementById('toggle_cliente')?.checked ?? false;
-            const showLocal = document.getElementById('toggle_local')?.checked ?? false;
-            const showEncerramento = document.getElementById('toggle_encerramento')?.checked ?? false;
-
-            const cliente = document.getElementById('cliente').value || '-';
-            const telefone = document.getElementById('telefone').value || '-';
-            const endereco = document.getElementById('endereco').value || '-';
-            const responsavel = document.getElementById('responsavel').value || '-';
-            const numeroOs = document.getElementById('numeroOs').value || '-';
-
-            const numeroSala = document.getElementById('numeroSala').value || '-';
-            const tag = document.getElementById('tag').value || '-';
-            const tipoAtendimento = document.getElementById('tipoAtendimento').value || '-';
-            const equipamento = document.getElementById('equipamento').value || '-';
-
-            const modelo = document.getElementById('modelo').value || '-';
-            const numeroSerie = document.getElementById('numeroSerie').value || '-';
-            const btus = document.getElementById('btus').value || '-';
-            const gasRefrigerante = document.getElementById('gasRefrigerante').value || '-';
-
-            const nomeTecnico = document.getElementById('nomeTecnico').value || '-';
-            const nomeCliente = document.getElementById('nomeCliente').value || '-';
-
-            const dataManutencaoRaw = document.getElementById('dataManutencao').value;
-            const dataManutencao = dataManutencaoRaw ? 
-                new Date(dataManutencaoRaw + 'T00:00:00').toLocaleDateString('pt-BR') : '-';
-            const observacoesGerais = document.getElementById('observacoesGerais').value || 'Sem observações gerais.';
-
-            let selectedPredialCats = [];
-            let includeHvac = false;
-            let reportBadgeTitle = 'RELATÓRIO COMPLETO';
-            currentPdfScopeLabel = 'Completo';
-
-            if (scope === 'ALL') {
-                selectedPredialCats = predialCategories.filter(cat => {
-                    const cb = document.getElementById(`toggle_${cat.id}`);
-                    return cb && cb.checked;
-                });
-                const hvacCb = document.getElementById('toggle_hvac');
-                includeHvac = hvacCb && hvacCb.checked;
-
-                if (selectedPredialCats.length === 0 && !includeHvac) {
-                    showCustomAlert('Habilite pelo menos uma categoria de serviço antes de gerar o relatório completo.');
-                    return;
-                }
-            } else if (scope === 'hvac') {
-                includeHvac = true;
-                reportBadgeTitle = 'RELATÓRIO — AR-CONDICIONADO';
-                currentPdfScopeLabel = 'Ar_Condicionado';
-            } else {
-                const targetCat = predialCategories.find(c => c.id === scope);
-                if (targetCat) {
-                    selectedPredialCats = [targetCat];
-                    reportBadgeTitle = `RELATÓRIO — ${targetCat.title.toUpperCase()}`;
-                    currentPdfScopeLabel = targetCat.title.replace(/[^a-zA-Z0-9]/g, '_');
-                }
-            }
-
+// ... existing code ... -->
             let totalOrcamento = 0;
-            const collectedReportPhotos = [];
-
-            if (showLocal && tagPhotoObj) {
-                collectedReportPhotos.push({
-                    title: 'Registro Geral do Local / Etiqueta',
-                    subtitle: `${numeroSala !== '-' ? numeroSala : ''} ${tag !== '-' ? '• TAG: ' + tag : ''}`.trim(),
-                    photo: tagPhotoObj
-                });
-            }
 
             let predialTablesHtml = '';
             selectedPredialCats.forEach(cat => {
@@ -992,27 +863,26 @@
                         totalOrcamento += parseCurrencyToFloat(rawOrcamento);
                     }
 
-                    let photoTagHtml = '';
-                    if (photoData) {
-                        collectedReportPhotos.push({
-                            title: `${cat.title} — Item ${task.letter.toUpperCase()}) ${task.text}`,
-                            subtitle: obs ? `Obs: ${obs}` : `Status: ${status}`,
-                            photo: photoData
-                        });
-                        photoTagHtml = `<div style="margin-top: 2px; color: #0284c7; font-weight: bold;">📷 Foto anexada (${photoData.ratioLabel})</div>`;
+                    let photoHtml = '';
+                    if (photoData && photoData.src) {
+                        const isLandscape = photoData.orientation === 'landscape';
+                        const imgStyle = isLandscape
+                            ? 'width: 10cm; max-width: 100%; height: 6.7cm; object-fit: contain;'
+                            : 'width: 6.7cm; max-width: 100%; height: 10cm; object-fit: contain;';
+                        photoHtml = `<div style="margin-top: 5px;"><img src="${photoData.src}" style="${imgStyle} border-radius: 4px; border: 1px solid #cbd5e1; background-color: #ffffff; display: block;" /></div>`;
                     }
 
                     rowsHtml += `
-                        <tr style="border-bottom: 1px solid #e2e8f0; ${rowIdx % 2 === 0 ? 'background-color: #f8fafc;' : 'background-color: #ffffff;'}">
+                        <tr style="border-bottom: 1px solid #e2e8f0; page-break-inside: avoid; break-inside: avoid; ${rowIdx % 2 === 0 ? 'background-color: #f8fafc;' : 'background-color: #ffffff;'}">
                             <td style="padding: 5px 6px; font-weight: bold; width: 28px; text-align: center; color: #002B49; vertical-align: top; text-transform: uppercase;">${task.letter})</td>
                             <td style="padding: 5px 8px; font-size: 9.5px; color: #1e293b; line-height: 1.3; vertical-align: top;">${task.text}</td>
-                            <td style="padding: 5px 6px; font-weight: bold; font-size: 9.5px; text-align: center; width: 68px; color: ${statusColor}; vertical-align: top;">
+                            <td style="padding: 5px 6px; font-weight: bold; font-size: 9.5px; text-align: center; width: 64px; color: ${statusColor}; vertical-align: top;">
                                 ${status}
                             </td>
-                            <td style="padding: 5px 8px; font-size: 8.5px; color: #334155; vertical-align: top; width: 32%;">
+                            <td style="padding: 5px 8px; font-size: 8.5px; color: #334155; vertical-align: top; width: 44%;">
                                 ${obs ? `<div style="margin-bottom: 2px;"><strong>Obs:</strong> ${obs}</div>` : ''}
                                 ${rawOrcamento ? `<div style="margin-bottom: 2px;"><strong>Orçamento:</strong> ${rawOrcamento}</div>` : ''}
-                                ${photoTagHtml}
+                                ${photoHtml}
                             </td>
                         </tr>
                     `;
@@ -1025,8 +895,8 @@
                             <tr style="background-color: ${cat.pdfHeaderColor}; color: #ffffff; font-size: 9px; text-align: left;">
                                 <th style="padding: 5px; text-align: center; width: 28px;">ITEM</th>
                                 <th style="padding: 5px;">DESCRIÇÃO DO SERVIÇO</th>
-                                <th style="padding: 5px; text-align: center; width: 68px;">STATUS</th>
-                                <th style="padding: 5px; width: 32%;">OBSERVAÇÃO / REGISTRO / ORÇAMENTO</th>
+                                <th style="padding: 5px; text-align: center; width: 64px;">STATUS</th>
+                                <th style="padding: 5px; width: 44%;">OBSERVAÇÃO / FOTO / ORÇAMENTO</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1036,7 +906,7 @@
                 `;
             });
 
-            const buildHvacRowsHtml = (tasks, prefix, photoObj, sectionLabel) => {
+            const buildHvacRowsHtml = (tasks, prefix, photoObj) => {
                 let html = '';
                 tasks.forEach((task, idx) => {
                     const statusEl = document.querySelector(`input[name="${prefix}_status_${idx}"]:checked`);
@@ -1053,27 +923,26 @@
                         totalOrcamento += parseCurrencyToFloat(rawOrcamento);
                     }
 
-                    let photoTagHtml = '';
-                    if (photoData) {
-                        collectedReportPhotos.push({
-                            title: `Ar-Condicionado (${sectionLabel}) — Item ${idx + 1}: ${task}`,
-                            subtitle: obs ? `Obs: ${obs}` : `Status: ${status}`,
-                            photo: photoData
-                        });
-                        photoTagHtml = `<div style="margin-top: 2px; color: #0284c7; font-weight: bold;">📷 Foto anexada (${photoData.ratioLabel})</div>`;
+                    let photoHtml = '';
+                    if (photoData && photoData.src) {
+                        const isLandscape = photoData.orientation === 'landscape';
+                        const imgStyle = isLandscape
+                            ? 'width: 10cm; max-width: 100%; height: 6.7cm; object-fit: contain;'
+                            : 'width: 6.7cm; max-width: 100%; height: 10cm; object-fit: contain;';
+                        photoHtml = `<div style="margin-top: 5px;"><img src="${photoData.src}" style="${imgStyle} border-radius: 4px; border: 1px solid #cbd5e1; background-color: #ffffff; display: block;" /></div>`;
                     }
 
                     html += `
-                        <tr style="border-bottom: 1px solid #e2e8f0; ${idx % 2 === 0 ? 'background-color: #f8fafc;' : 'background-color: #ffffff;'}">
+                        <tr style="border-bottom: 1px solid #e2e8f0; page-break-inside: avoid; break-inside: avoid; ${idx % 2 === 0 ? 'background-color: #f8fafc;' : 'background-color: #ffffff;'}">
                             <td style="padding: 4px 6px; font-weight: bold; width: 28px; text-align: center; color: #002B49; vertical-align: top;">${idx + 1}</td>
                             <td style="padding: 4px 8px; font-size: 9px; color: #1e293b; line-height: 1.3; vertical-align: top;">${task}</td>
-                            <td style="padding: 4px 6px; font-weight: bold; font-size: 9px; text-align: center; width: 68px; color: ${statusColor}; vertical-align: top;">
+                            <td style="padding: 4px 6px; font-weight: bold; font-size: 9px; text-align: center; width: 64px; color: ${statusColor}; vertical-align: top;">
                                 ${status}
                             </td>
-                            <td style="padding: 4px 8px; font-size: 8.5px; color: #334155; vertical-align: top; width: 32%;">
+                            <td style="padding: 4px 8px; font-size: 8.5px; color: #334155; vertical-align: top; width: 44%;">
                                 ${obs ? `<div style="margin-bottom: 2px;"><strong>Obs:</strong> ${obs}</div>` : ''}
                                 ${rawOrcamento ? `<div style="margin-bottom: 2px;"><strong>Orçamento:</strong> ${rawOrcamento}</div>` : ''}
-                                ${photoTagHtml}
+                                ${photoHtml}
                             </td>
                         </tr>
                     `;
@@ -1083,8 +952,8 @@
 
             let hvacSectionHtml = '';
             if (includeHvac) {
-                const maintRowsHtml = buildHvacRowsHtml(maintenanceTasks, 'maint', maintPhotos, 'Manutenção');
-                const instRowsHtml = buildHvacRowsHtml(installationTasks, 'inst', instPhotos, 'Instalação');
+                const maintRowsHtml = buildHvacRowsHtml(maintenanceTasks, 'maint', maintPhotos);
+                const instRowsHtml = buildHvacRowsHtml(installationTasks, 'inst', instPhotos);
 
                 hvacSectionHtml = `
                     <div style="background-color: #ecfeff; padding: 8px 10px; border-radius: 4px; margin-bottom: 10px; border-left: 4px solid #0891b2;">
@@ -1107,8 +976,8 @@
                             <tr style="background-color: #0e7490; color: #ffffff; font-size: 8.5px; text-align: left;">
                                 <th style="padding: 4px; text-align: center; width: 28px;">#</th>
                                 <th style="padding: 4px;">ATIVIDADE HVAC</th>
-                                <th style="padding: 4px; text-align: center; width: 68px;">STATUS</th>
-                                <th style="padding: 4px; width: 32%;">OBS / FOTO / ORÇAMENTO</th>
+                                <th style="padding: 4px; text-align: center; width: 64px;">STATUS</th>
+                                <th style="padding: 4px; width: 44%;">OBS / FOTO / ORÇAMENTO</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1122,8 +991,8 @@
                             <tr style="background-color: #002B49; color: #ffffff; font-size: 8.5px; text-align: left;">
                                 <th style="padding: 4px; text-align: center; width: 28px;">#</th>
                                 <th style="padding: 4px;">ITEM DE INSTALAÇÃO</th>
-                                <th style="padding: 4px; text-align: center; width: 68px;">STATUS</th>
-                                <th style="padding: 4px; width: 32%;">OBS / FOTO / ORÇAMENTO</th>
+                                <th style="padding: 4px; text-align: center; width: 64px;">STATUS</th>
+                                <th style="padding: 4px; width: 44%;">OBS / FOTO / ORÇAMENTO</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1155,6 +1024,17 @@
                 </div>
             ` : '';
 
+            const localPhotoPdfHtml = (tagPhotoObj && tagPhotoObj.src) ? (() => {
+                const isLandscape = tagPhotoObj.orientation === 'landscape';
+                const imgStyle = isLandscape
+                    ? 'width: 10cm; max-width: 100%; height: 6.7cm; object-fit: contain;'
+                    : 'width: 6.7cm; max-width: 100%; height: 10cm; object-fit: contain;';
+                return `<div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid #cbd5e1;">
+                    <span style="font-size: 8.5px; font-weight: bold; color: #475569; display: block; margin-bottom: 4px;">Foto do Local / Etiqueta:</span>
+                    <img src="${tagPhotoObj.src}" style="${imgStyle} border-radius: 4px; border: 1px solid #cbd5e1; background-color: #ffffff; display: block;" />
+                </div>`;
+            })() : '';
+
             const localSectionPdfHtml = showLocal ? `
                 <div style="background-color: #f1f5f9; padding: 8px 10px; border-radius: 4px; margin-bottom: 12px; border-left: 4px solid #0284c7;">
                     <h2 style="font-size: 10px; font-weight: bold; color: #0284c7; margin: 0 0 4px 0; text-transform: uppercase;">IDENTIFICAÇÃO DO LOCAL / ATENDIMENTO</h2>
@@ -1168,6 +1048,7 @@
                             <td style="padding: 2px 0;"><strong>ITEM / EQUIP.:</strong> ${equipamento}</td>
                         </tr>
                     </table>
+                    ${localPhotoPdfHtml}
                 </div>
             ` : '';
 
@@ -1186,36 +1067,6 @@
                     <p style="font-size: 9px; color: #334155; margin: 3px 0 0 0; white-space: pre-line;">${observacoesGerais}</p>
                 </div>
             ` : '';
-
-            let photoGalleryPdfHtml = '';
-            if (collectedReportPhotos.length > 0) {
-                let cardsHtml = '';
-                collectedReportPhotos.forEach((entry, idx) => {
-                    const isLandscape = entry.photo.orientation === 'landscape';
-                    const imgWidth = isLandscape ? '520px' : '347px';
-                    const imgHeight = isLandscape ? '347px' : '520px';
-
-                    cardsHtml += `
-                        <div style="page-break-inside: avoid; break-inside: avoid; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; margin-bottom: 14px; background-color: #f8fafc; text-align: center;">
-                            <div style="text-align: left; margin-bottom: 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px;">
-                                <strong style="font-size: 10px; color: #002B49;">FOTO ${idx + 1}: ${entry.title}</strong>
-                                ${entry.subtitle ? `<p style="font-size: 9px; color: #475569; margin: 2px 0 0 0;">${entry.subtitle}</p>` : ''}
-                            </div>
-                            <img src="${entry.photo.src}" style="width: ${imgWidth}; max-width: 100%; height: ${imgHeight}; object-fit: cover; border-radius: 4px; border: 1px solid #94a3b8; display: inline-block;" />
-                            <div style="font-size: 8px; color: #64748b; margin-top: 4px;">Formato: ${entry.photo.ratioLabel}</div>
-                        </div>
-                    `;
-                });
-
-                photoGalleryPdfHtml = `
-                    <div style="margin-top: 14px; margin-bottom: 12px;">
-                        <h2 style="font-size: 11px; font-weight: bold; color: #002B49; margin: 0 0 8px 0; padding-bottom: 4px; border-bottom: 2px solid #002B49; text-transform: uppercase;">
-                            REGISTRO FOTOGRÁFICO DA EXECUÇÃO (${collectedReportPhotos.length} ${collectedReportPhotos.length === 1 ? 'FOTO' : 'FOTOS'})
-                        </h2>
-                        ${cardsHtml}
-                    </div>
-                `;
-            }
 
             const reportEl = document.getElementById('pdfReportElement');
             reportEl.innerHTML = `
@@ -1244,8 +1095,6 @@
                 ${hvacSectionHtml}
 
                 ${totalOrcamentoHtml}
-
-                ${photoGalleryPdfHtml}
 
                 ${encerramentoSectionPdfHtml}
 
