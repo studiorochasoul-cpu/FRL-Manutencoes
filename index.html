@@ -528,13 +528,14 @@
                     { index: 1, letter: "b", text: "Troca de lâmpadas", placeholder: "Obs. Ex: 4 lâmpadas tubulares LED 18W" },
                     { index: 2, letter: "c", text: "Troca de luminárias", placeholder: "Obs. Ex: Painel LED embutir 24W" },
                     { index: 3, letter: "d", text: "Troca de interruptores", placeholder: "Obs. Ex: Interruptor simples 10A substituído" },
-                    { index: 13, letter: "n", text: "Reparos elétricos em geral", placeholder: "Obs. Ex: Reaperto disjuntor / fiação" }
+                    { index: 13, letter: "n", text: "Reparos elétricos em geral", placeholder: "Obs. Ex: Reaperto disjuntor / fiação" },
+                    { index: 14, letter: "p", text: "Reparo em quadro elétrico", placeholder: "Obs. Ex: Troca de disjuntor / barramento / organização" }
                 ]
             },
             {
                 id: "hidraulica",
                 title: "Hidráulica",
-                subtitle: "Troca de torneiras e sifões",
+                subtitle: "Torneiras, sifões, ralos, bombas, chuveiros, boias e vasos",
                 icon: "🚰",
                 defaultOpen: false,
                 accentBg: "bg-blue-50",
@@ -545,13 +546,18 @@
                 pdfHeaderColor: "#1d4ed8",
                 tasks: [
                     { index: 5, letter: "f", text: "Troca de torneiras", placeholder: "Obs. Ex: Torneira bancada banheiro masc." },
-                    { index: 6, letter: "g", text: "Troca de sifões", placeholder: "Obs. Ex: Sifão sanfonado universal pia" }
+                    { index: 6, letter: "g", text: "Troca de sifões", placeholder: "Obs. Ex: Sifão sanfonado universal pia" },
+                    { index: 15, letter: "q", text: "Ralos", placeholder: "Obs. Ex: Limpeza / troca de grelha / caixa sifonada" },
+                    { index: 16, letter: "r", text: "Bombas", placeholder: "Obs. Ex: Inspeção / manutenção bomba recalque" },
+                    { index: 17, letter: "s", text: "Chuveiro", placeholder: "Obs. Ex: Troca de resistência / ducha" },
+                    { index: 18, letter: "t", text: "Boias", placeholder: "Obs. Ex: Substituição boia caixa d'água / válvula" },
+                    { index: 19, letter: "u", text: "Vasos sanitários", placeholder: "Obs. Ex: Reparo caixa acoplada / anel de vedação" }
                 ]
             },
             {
                 id: "civil",
                 title: "Civil & Acabamento",
-                subtitle: "Pinturas, fechaduras, pisos, forro de PVC e drywall",
+                subtitle: "Pinturas, fechaduras, pisos, PVC, drywall, alvenaria, solda e telhado",
                 icon: "🧱",
                 defaultOpen: false,
                 accentBg: "bg-emerald-50",
@@ -565,13 +571,16 @@
                     { index: 7, letter: "h", text: "Troca de miolos de fechaduras", placeholder: "Obs. Ex: Cilindro porta sala reunião" },
                     { index: 8, letter: "i", text: "Reparos em pisos", placeholder: "Obs. Ex: Rejunte e troca de 2 placas" },
                     { index: 9, letter: "j", text: "Reparos em forro de PVC", placeholder: "Obs. Ex: Encaixe e substituição de régua" },
-                    { index: 10, letter: "k", text: "Reparos em drywall", placeholder: "Obs. Ex: Fechamento e massa corrida" }
+                    { index: 10, letter: "k", text: "Reparos em drywall", placeholder: "Obs. Ex: Fechamento e massa corrida" },
+                    { index: 20, letter: "v", text: "Alvenaria em geral (pequenos reparos)", placeholder: "Obs. Ex: Reboco / chumbamento / parede" },
+                    { index: 21, letter: "w", text: "Solda e serralheria", placeholder: "Obs. Ex: Solda em portão / grade / suporte" },
+                    { index: 22, letter: "x", text: "Reparo em telhado", placeholder: "Obs. Ex: Substituição de telha / vedação calha" }
                 ]
             },
             {
                 id: "mobiliario",
                 title: "Mobiliário",
-                subtitle: "Montagem de cadeiras e mesas",
+                subtitle: "Montagem de cadeiras, mesas e armários",
                 icon: "🪑",
                 defaultOpen: false,
                 accentBg: "bg-purple-50",
@@ -582,7 +591,8 @@
                 pdfHeaderColor: "#6d28d9",
                 tasks: [
                     { index: 11, letter: "l", text: "Montagem de cadeiras", placeholder: "Obs. Ex: 3 cadeiras giratórias montadas" },
-                    { index: 12, letter: "m", text: "Montagem de mesas", placeholder: "Obs. Ex: Estação de trabalho 1,40m" }
+                    { index: 12, letter: "m", text: "Montagem de mesas", placeholder: "Obs. Ex: Estação de trabalho 1,40m" },
+                    { index: 23, letter: "y", text: "Montagem de armário", placeholder: "Obs. Ex: Armário escritório 2 portas montado" }
                 ]
             }
         ];
@@ -621,236 +631,29 @@
         const predialPhotos = {};
         const maintPhotos = {};
         const instPhotos = {};
-        let tagPhotoBase64 = null;
+        let tagPhotoObj = null;
 
-        function formatCurrencyInput(input) {
-            let value = input.value.replace(/\D/g, '');
-            if (!value) {
-                input.value = '';
-                return;
-            }
-            value = (parseInt(value, 10) / 100).toFixed(2);
-            value = value.replace('.', ',');
-            value = value.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
-            input.value = 'R$ ' + value;
-        }
-
-        function parseCurrencyToFloat(str) {
-            if (!str) return 0;
-            const clean = str.replace(/[R$\s.]/g, '').replace(',', '.');
-            const num = parseFloat(clean);
-            return isNaN(num) ? 0 : num;
-        }
-
-        function formatFloatToBRL(val) {
-            return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            renderPredialCategories();
-            renderMaintenanceItems();
-            renderInstallationItems();
-            
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('dataManutencao').value = today;
-
-            if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
-                const btn = document.getElementById('topInstallBtn');
-                if (btn) btn.style.display = 'none';
-            }
-        });
-
-        // Tratamento de Erro ao Carregar Imagem da Logo (tenta ícone com acento antes do fallback)
-        function handleLogoError(img) {
-            if (!img) return;
-            if (!img.dataset.triedAccent) {
-                img.dataset.triedAccent = 'true';
-                img.src = './%C3%ADcone.png';
-                return;
-            }
-            const parent = img.parentElement;
-            img.remove();
-            if (parent) {
-                parent.insertAdjacentHTML('afterbegin', `<div class="w-9 h-9 bg-sky-500 rounded-xl flex items-center justify-center font-bold text-white text-sm shadow-md">FRL</div>`);
-            }
-        }
-
-        function openSideDrawer() {
-            const overlay = document.getElementById('sideDrawerOverlay');
-            const drawer = document.getElementById('sideDrawer');
-            if (overlay) overlay.classList.remove('hidden');
-            if (drawer) drawer.classList.remove('-translate-x-full');
-        }
-
-        function closeSideDrawer() {
-            const overlay = document.getElementById('sideDrawerOverlay');
-            const drawer = document.getElementById('sideDrawer');
-            if (drawer) drawer.classList.add('-translate-x-full');
-            if (overlay) overlay.classList.add('hidden');
-        }
-
-        function navigateToSection(sectionId, toggleKey) {
-            closeSideDrawer();
-            if (toggleKey) {
-                const toggle = document.getElementById(`toggle_${toggleKey}`);
-                if (toggle && !toggle.checked) {
-                    toggle.checked = true;
-                    toggleCategorySection(toggleKey, true);
-                }
-            }
-            const el = document.getElementById(sectionId);
-            if (el) {
-                setTimeout(() => {
-                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 80);
-            }
-        }
-
-        function navigateToCategory(catId) {
-            closeSideDrawer();
-            const toggle = document.getElementById(`toggle_${catId}`);
-            if (toggle && !toggle.checked) {
-                toggle.checked = true;
-                toggleCategorySection(catId, true);
-            }
-            const el = document.getElementById(`sec-cat-${catId}`);
-            if (el) {
-                setTimeout(() => {
-                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 80);
-            }
-        }
-
-        function toggleCategorySection(catId, isChecked) {
-            const contentBox = document.getElementById(`content_${catId}`);
-            const badge = document.getElementById(`drawerBadge_${catId}`);
-            const hint = document.getElementById(`statusHint_${catId}`);
-
-            if (contentBox) {
-                if (isChecked) {
-                    contentBox.classList.remove('hidden');
-                } else {
-                    contentBox.classList.add('hidden');
-                }
-            }
-            if (hint && ['cliente', 'local', 'encerramento'].includes(catId)) {
-                if (isChecked) {
-                    hint.classList.add('hidden');
-                } else {
-                    hint.classList.remove('hidden');
-                }
-            }
-            if (badge) {
-                if (isChecked) {
-                    badge.innerText = 'Ativo';
-                    badge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300';
-                } else {
-                    badge.innerText = 'Oculto';
-                    badge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-slate-400';
-                }
-            }
-        }
-
-        function renderPredialCategories() {
-            const wrapper = document.getElementById('predialCategoriesWrapper');
-            wrapper.innerHTML = '';
-
-            predialCategories.forEach(cat => {
-                let itemsHtml = '';
-                cat.tasks.forEach(task => {
-                    itemsHtml += `
-                        <div class="p-3 sm:p-4 bg-slate-50/80 rounded-2xl border border-slate-200/80 space-y-3">
-                            <div class="flex items-start justify-between gap-2">
-                                <span class="text-xs font-bold ${cat.accentBg} ${cat.accentText} px-2 py-0.5 rounded-md uppercase">${task.letter})</span>
-                                <p class="text-xs sm:text-sm font-semibold text-slate-800 flex-1 leading-snug">${task.text}</p>
-                            </div>
-
-                            <div class="flex items-center gap-2 pt-1">
-                                <label class="flex-1 cursor-pointer">
-                                    <input type="radio" name="predial_status_${task.index}" value="OK" onchange="updateCategoryProgress('${cat.id}')" class="peer hidden">
-                                    <div class="py-1.5 px-2 text-center text-xs font-bold rounded-xl border border-slate-200 bg-white text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition-all shadow-sm">
-                                        ✓ OK / Feito
-                                    </div>
-                                </label>
-                                <label class="flex-1 cursor-pointer">
-                                    <input type="radio" name="predial_status_${task.index}" value="NÃO OK" onchange="updateCategoryProgress('${cat.id}')" class="peer hidden">
-                                    <div class="py-1.5 px-2 text-center text-xs font-bold rounded-xl border border-slate-200 bg-white text-slate-600 peer-checked:bg-red-600 peer-checked:text-white peer-checked:border-red-600 transition-all shadow-sm">
-                                        ✕ Pendência
-                                    </div>
-                                </label>
-                                <label class="flex-1 cursor-pointer">
-                                    <input type="radio" name="predial_status_${task.index}" value="N/A" onchange="updateCategoryProgress('${cat.id}')" class="peer hidden">
-                                    <div class="py-1.5 px-2 text-center text-xs font-bold rounded-xl border border-slate-200 bg-white text-slate-600 peer-checked:bg-slate-500 peer-checked:text-white peer-checked:border-slate-500 transition-all shadow-sm">
-                                        – N/A
-                                    </div>
-                                </label>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                                <div>
-                                    <input type="text" id="predial_obs_${task.index}" placeholder="${task.placeholder}" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none">
-                                </div>
-                                <div>
-                                    <input type="text" id="predial_orcamento_${task.index}" inputmode="numeric" placeholder="Orçamento R$ 0,00" oninput="formatCurrencyInput(this)" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none font-medium text-slate-700">
-                                </div>
-                            </div>
-
-                            <div class="flex items-center justify-between bg-white p-2 rounded-xl border border-slate-200">
-                                <label class="cursor-pointer inline-flex items-center space-x-1.5 text-xs text-sky-600 font-semibold hover:text-sky-700">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h0.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                    <span>Anexar Foto do Serviço</span>
-                                    <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleItemPhoto('predial', ${task.index}, this)">
-                                </label>
-
-                                <div id="predialPhotoPreviewContainer_${task.index}" class="hidden flex items-center space-x-2">
-                                    <img id="predialPhotoPreview_${task.index}" class="w-8 h-8 object-cover rounded-lg border border-slate-300" alt="Foto do serviço">
-                                    <button type="button" onclick="removeItemPhoto('predial', ${task.index})" class="text-red-500 hover:text-red-700 text-xs font-bold px-1">✕</button>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                });
-
-                const sectionHtml = `
-                    <section id="sec-cat-${cat.id}" class="scroll-mt-20 bg-white rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 shadow-sm border border-slate-200/80 transition-all">
-                        <div class="flex items-center justify-between gap-3">
-                            <div class="flex items-center space-x-2.5 min-w-0">
-                                <div class="p-2 ${cat.accentBg} ${cat.accentText} rounded-xl text-lg leading-none shrink-0">
-                                    ${cat.icon}
-                                </div>
-                                <div class="min-w-0">
-                                    <h2 class="font-bold text-slate-800 text-sm sm:text-base uppercase tracking-wide leading-tight truncate">${cat.title}</h2>
-                                    <p class="text-[11px] text-slate-400 leading-tight truncate">${cat.subtitle}</p>
-                                </div>
-                            </div>
-
-                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                                <input type="checkbox" id="toggle_${cat.id}" ${cat.defaultOpen ? 'checked' : ''} class="sr-only peer" onchange="toggleCategorySection('${cat.id}', this.checked)">
-                                <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 ${cat.ringColor} rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all ${cat.peerColor}"></div>
-                                <span class="ml-2 text-xs font-bold text-slate-700 hidden sm:inline">Habilitar</span>
-                            </label>
-                        </div>
-
-                        <div id="content_${cat.id}" class="${cat.defaultOpen ? '' : 'hidden'} mt-3.5 pt-3.5 border-t border-slate-100 space-y-4">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs text-slate-500">Marque os itens executados nesta categoria:</span>
-                                <span id="progress_${cat.id}" class="text-xs font-bold ${cat.accentText} ${cat.accentBg} px-2.5 py-1 rounded-full border ${cat.accentBorder}">0 / ${cat.tasks.length} Verificados</span>
-                            </div>
-
-                            <div class="space-y-4">
-                                ${itemsHtml}
-                            </div>
-
-                            <div class="pt-3 border-t border-slate-100">
-                                <button type="button" onclick="openPdfModal('${cat.id}')" class="w-full py-2.5 px-4 ${cat.accentBg} hover:opacity-90 ${cat.accentText} font-bold text-xs rounded-xl border ${cat.accentBorder} flex items-center justify-center gap-2 transition-all">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                    <span>GERAR PDF SOMENTE DE ${cat.title.toUpperCase()}</span>
-                                </button>
-                            </div>
-                        </div>
-                    </section>
-                `;
-                wrapper.insertAdjacentHTML('beforeend', sectionHtml);
+        // Lê imagem, detecta orientação (15x10 paisagem ou 10x15 retrato) e armazena metadados
+        function readImageWithOrientation(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const dataUrl = e.target.result;
+                    const img = new Image();
+                    img.onload = function() {
+                        const isLandscape = img.naturalWidth >= img.naturalHeight;
+                        resolve({
+                            src: dataUrl,
+                            orientation: isLandscape ? 'landscape' : 'portrait',
+                            ratioLabel: isLandscape ? '15x10 cm (Horizontal)' : '10x15 cm (Vertical)'
+                        });
+                    };
+                    img.onerror = function() {
+                        resolve({ src: dataUrl, orientation: 'landscape', ratioLabel: '15x10 cm' });
+                    };
+                    img.src = dataUrl;
+                };
+                reader.readAsDataURL(file);
             });
         }
 
@@ -1003,16 +806,38 @@
 
         function previewTagPhoto(input) {
             if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    tagPhotoBase64 = e.target.result;
+                readImageWithOrientation(input.files[0]).then((photoData) => {
+                    tagPhotoObj = photoData;
                     const preview = document.getElementById('tagPhotoPreview');
-                    preview.src = tagPhotoBase64;
+                    preview.src = photoData.src;
                     preview.classList.remove('hidden');
                     document.getElementById('tagPhotoPlaceholder').classList.add('hidden');
                     document.getElementById('removeTagPhotoBtn').classList.remove('hidden');
-                };
-                reader.readAsDataURL(input.files[0]);
+                });
+            }
+        }
+
+        function removeTagPhoto() {
+            tagPhotoObj = null;
+            document.getElementById('tagPhotoInput').value = '';
+            document.getElementById('tagPhotoPreview').classList.add('hidden');
+            document.getElementById('tagPhotoPlaceholder').classList.remove('hidden');
+            document.getElementById('removeTagPhotoBtn').classList.add('hidden');
+        }
+
+        function handleItemPhoto(section, index, input) {
+            if (input.files && input.files[0]) {
+                readImageWithOrientation(input.files[0]).then((photoData) => {
+                    if (section === 'predial') {
+                        predialPhotos[index] = photoData;
+                    } else if (section === 'maint') {
+                        maintPhotos[index] = photoData;
+                    } else {
+                        instPhotos[index] = photoData;
+                    }
+                    document.getElementById(`${section}PhotoPreview_${index}`).src = photoData.src;
+                    document.getElementById(`${section}PhotoPreviewContainer_${index}`).classList.remove('hidden');
+                });
             }
         }
 
@@ -1139,6 +964,15 @@
             }
 
             let totalOrcamento = 0;
+            const collectedReportPhotos = [];
+
+            if (showLocal && tagPhotoObj) {
+                collectedReportPhotos.push({
+                    title: 'Registro Geral do Local / Etiqueta',
+                    subtitle: `${numeroSala !== '-' ? numeroSala : ''} ${tag !== '-' ? '• TAG: ' + tag : ''}`.trim(),
+                    photo: tagPhotoObj
+                });
+            }
 
             let predialTablesHtml = '';
             selectedPredialCats.forEach(cat => {
@@ -1148,7 +982,7 @@
                     const status = statusEl ? statusEl.value : 'Pendente';
                     const obs = document.getElementById(`predial_obs_${task.index}`).value.trim();
                     const rawOrcamento = document.getElementById(`predial_orcamento_${task.index}`).value.trim();
-                    const photoBase64 = predialPhotos[task.index];
+                    const photoData = predialPhotos[task.index];
 
                     let statusColor = '#64748b';
                     if (status === 'OK') statusColor = '#15803d';
@@ -1158,9 +992,14 @@
                         totalOrcamento += parseCurrencyToFloat(rawOrcamento);
                     }
 
-                    let photoHtml = '';
-                    if (photoBase64) {
-                        photoHtml = `<div style="margin-top: 4px;"><img src="${photoBase64}" style="max-height: 55px; max-width: 95px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; display: block;" /></div>`;
+                    let photoTagHtml = '';
+                    if (photoData) {
+                        collectedReportPhotos.push({
+                            title: `${cat.title} — Item ${task.letter.toUpperCase()}) ${task.text}`,
+                            subtitle: obs ? `Obs: ${obs}` : `Status: ${status}`,
+                            photo: photoData
+                        });
+                        photoTagHtml = `<div style="margin-top: 2px; color: #0284c7; font-weight: bold;">📷 Foto anexada (${photoData.ratioLabel})</div>`;
                     }
 
                     rowsHtml += `
@@ -1173,7 +1012,7 @@
                             <td style="padding: 5px 8px; font-size: 8.5px; color: #334155; vertical-align: top; width: 32%;">
                                 ${obs ? `<div style="margin-bottom: 2px;"><strong>Obs:</strong> ${obs}</div>` : ''}
                                 ${rawOrcamento ? `<div style="margin-bottom: 2px;"><strong>Orçamento:</strong> ${rawOrcamento}</div>` : ''}
-                                ${photoHtml}
+                                ${photoTagHtml}
                             </td>
                         </tr>
                     `;
@@ -1187,7 +1026,7 @@
                                 <th style="padding: 5px; text-align: center; width: 28px;">ITEM</th>
                                 <th style="padding: 5px;">DESCRIÇÃO DO SERVIÇO</th>
                                 <th style="padding: 5px; text-align: center; width: 68px;">STATUS</th>
-                                <th style="padding: 5px; width: 32%;">OBSERVAÇÃO / FOTO / ORÇAMENTO</th>
+                                <th style="padding: 5px; width: 32%;">OBSERVAÇÃO / REGISTRO / ORÇAMENTO</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1197,14 +1036,14 @@
                 `;
             });
 
-            const buildHvacRowsHtml = (tasks, prefix, photoObj) => {
+            const buildHvacRowsHtml = (tasks, prefix, photoObj, sectionLabel) => {
                 let html = '';
                 tasks.forEach((task, idx) => {
                     const statusEl = document.querySelector(`input[name="${prefix}_status_${idx}"]:checked`);
                     const status = statusEl ? statusEl.value : 'Pendente';
                     const obs = document.getElementById(`${prefix}_obs_${idx}`).value.trim();
                     const rawOrcamento = document.getElementById(`${prefix}_orcamento_${idx}`).value.trim();
-                    const photoBase64 = photoObj[idx];
+                    const photoData = photoObj[idx];
 
                     let statusColor = '#64748b';
                     if (status === 'OK') statusColor = '#15803d';
@@ -1214,9 +1053,14 @@
                         totalOrcamento += parseCurrencyToFloat(rawOrcamento);
                     }
 
-                    let photoHtml = '';
-                    if (photoBase64) {
-                        photoHtml = `<div style="margin-top: 4px;"><img src="${photoBase64}" style="max-height: 50px; max-width: 90px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; display: block;" /></div>`;
+                    let photoTagHtml = '';
+                    if (photoData) {
+                        collectedReportPhotos.push({
+                            title: `Ar-Condicionado (${sectionLabel}) — Item ${idx + 1}: ${task}`,
+                            subtitle: obs ? `Obs: ${obs}` : `Status: ${status}`,
+                            photo: photoData
+                        });
+                        photoTagHtml = `<div style="margin-top: 2px; color: #0284c7; font-weight: bold;">📷 Foto anexada (${photoData.ratioLabel})</div>`;
                     }
 
                     html += `
@@ -1229,7 +1073,7 @@
                             <td style="padding: 4px 8px; font-size: 8.5px; color: #334155; vertical-align: top; width: 32%;">
                                 ${obs ? `<div style="margin-bottom: 2px;"><strong>Obs:</strong> ${obs}</div>` : ''}
                                 ${rawOrcamento ? `<div style="margin-bottom: 2px;"><strong>Orçamento:</strong> ${rawOrcamento}</div>` : ''}
-                                ${photoHtml}
+                                ${photoTagHtml}
                             </td>
                         </tr>
                     `;
@@ -1239,15 +1083,15 @@
 
             let hvacSectionHtml = '';
             if (includeHvac) {
-                const maintRowsHtml = buildHvacRowsHtml(maintenanceTasks, 'maint', maintPhotos);
-                const instRowsHtml = buildHvacRowsHtml(installationTasks, 'inst', instPhotos);
+                const maintRowsHtml = buildHvacRowsHtml(maintenanceTasks, 'maint', maintPhotos, 'Manutenção');
+                const instRowsHtml = buildHvacRowsHtml(installationTasks, 'inst', instPhotos, 'Instalação');
 
                 hvacSectionHtml = `
-                    <div style="background-color: #ecfeff; padding: 6px 10px; border-radius: 4px; margin-bottom: 8px; border-left: 4px solid #0891b2;">
-                        <h2 style="font-size: 10px; font-weight: bold; color: #0e7490; margin: 0 0 4px 0; text-transform: uppercase;">O) CLIMATIZAÇÃO / AR-CONDICIONADO — DADOS TÉCNICOS</h2>
+                    <div style="background-color: #ecfeff; padding: 8px 10px; border-radius: 4px; margin-bottom: 10px; border-left: 4px solid #0891b2;">
+                        <h2 style="font-size: 10px; font-weight: bold; color: #0e7490; margin: 0 0 4px 0; text-transform: uppercase;">ITEM O) CLIMATIZAÇÃO / AR-CONDICIONADO (HVAC)</h2>
                         <table style="width: 100%; border-collapse: collapse; font-size: 9px;">
                             <tr>
-                                <td style="width: 50%; padding: 2px 0;"><strong>MODELO:</strong> ${modelo}</td>
+                                <td style="width: 50%; padding: 2px 0;"><strong>MODELO / MARCA:</strong> ${modelo}</td>
                                 <td style="width: 50%; padding: 2px 0;"><strong>Nº DE SÉRIE:</strong> ${numeroSerie}</td>
                             </tr>
                             <tr>
@@ -1257,7 +1101,7 @@
                         </table>
                     </div>
 
-                    <h3 style="font-size: 9.5px; font-weight: bold; color: #002B49; margin: 0 0 4px 0; text-transform: uppercase;">O.1 — MANUTENÇÃO E HIGIENIZAÇÃO DE AR-CONDICIONADO</h3>
+                    <h3 style="font-size: 9.5px; font-weight: bold; color: #0e7490; margin: 0 0 4px 0; text-transform: uppercase;">O.1 — MANUTENÇÃO PREVENTIVA E HIGIENIZAÇÃO</h3>
                     <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px; border: 1px solid #e2e8f0;">
                         <thead>
                             <tr style="background-color: #0e7490; color: #ffffff; font-size: 8.5px; text-align: left;">
@@ -1314,54 +1158,64 @@
             const localSectionPdfHtml = showLocal ? `
                 <div style="background-color: #f1f5f9; padding: 8px 10px; border-radius: 4px; margin-bottom: 12px; border-left: 4px solid #0284c7;">
                     <h2 style="font-size: 10px; font-weight: bold; color: #0284c7; margin: 0 0 4px 0; text-transform: uppercase;">IDENTIFICAÇÃO DO LOCAL / ATENDIMENTO</h2>
-                    <table style="width: 100%; border-collapse: collapse;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 9.5px;">
                         <tr>
-                            <td style="vertical-align: top;">
-                                <table style="width: 100%; border-collapse: collapse; font-size: 9.5px;">
-                                    <tr>
-                                        <td style="width: 50%; padding: 2px 0;"><strong>SETOR / SALA:</strong> ${numeroSala}</td>
-                                        <td style="width: 50%; padding: 2px 0;"><strong>TAG / PATRIMÔNIO:</strong> ${tag}</td>
-                                    </tr>
-                                    <tr>
-                                        <td style="padding: 2px 0;"><strong>ATENDIMENTO:</strong> ${tipoAtendimento}</td>
-                                        <td style="padding: 2px 0;"><strong>ITEM / EQUIP.:</strong> ${equipamento}</td>
-                                    </tr>
-                                </table>
-                            </td>
-                            ${tagPhotoBase64 ? `
-                                <td style="width: 110px; vertical-align: top; text-align: right; padding-left: 10px;">
-                                    <span style="font-size: 8px; color: #64748b; display: block; margin-bottom: 2px;">Registro Local</span>
-                                    <img src="${tagPhotoBase64}" style="max-height: 60px; max-width: 100px; object-fit: contain; border-radius: 4px; border: 1px solid #cbd5e1; display: inline-block;" />
-                                </td>
-                            ` : ''}
+                            <td style="width: 50%; padding: 2px 0;"><strong>SETOR / SALA:</strong> ${numeroSala}</td>
+                            <td style="width: 50%; padding: 2px 0;"><strong>TAG / PATRIMÔNIO:</strong> ${tag}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 2px 0;"><strong>ATENDIMENTO:</strong> ${tipoAtendimento}</td>
+                            <td style="padding: 2px 0;"><strong>ITEM / EQUIP.:</strong> ${equipamento}</td>
                         </tr>
                     </table>
                 </div>
             ` : '';
 
             const encerramentoSectionPdfHtml = showEncerramento ? `
+                <div style="background-color: #f8fafc; padding: 8px 10px; border-radius: 4px; margin-bottom: 10px; border: 1px solid #e2e8f0;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 9.5px;">
+                        <tr>
+                            <td style="width: 50%; padding: 2px 0;"><strong>TÉCNICO RESPONSÁVEL:</strong> ${nomeTecnico}</td>
+                            <td style="width: 50%; padding: 2px 0;"><strong>CLIENTE / FISCAL:</strong> ${nomeCliente}</td>
+                        </tr>
+                    </table>
+                </div>
+
                 <div style="border: 1px solid #cbd5e1; padding: 8px; border-radius: 4px; background-color: #ffffff; margin-bottom: 12px;">
                     <strong style="font-size: 9.5px; color: #002B49;">OBSERVAÇÕES TÉCNICAS GERAIS:</strong>
                     <p style="font-size: 9px; color: #334155; margin: 3px 0 0 0; white-space: pre-line;">${observacoesGerais}</p>
                 </div>
-
-                <div style="background-color: #f8fafc; padding: 10px; border-radius: 4px; margin-bottom: 10px; border: 1px solid #e2e8f0;">
-                    <table style="width: 100%; border-collapse: collapse; font-size: 9.5px;">
-                        <tr>
-                            <td style="width: 50%; padding: 14px 10px 2px 0; vertical-align: bottom;">
-                                <div style="border-top: 1px solid #64748b; padding-top: 3px; width: 90%;">
-                                    <strong>TÉCNICO RESPONSÁVEL:</strong> ${nomeTecnico}
-                                </div>
-                            </td>
-                            <td style="width: 50%; padding: 14px 0 2px 10px; vertical-align: bottom;">
-                                <div style="border-top: 1px solid #64748b; padding-top: 3px; width: 90%;">
-                                    <strong>CLIENTE / FISCAL:</strong> ${nomeCliente}
-                                </div>
-                            </td>
-                        </tr>
-                    </table>
-                </div>
             ` : '';
+
+            let photoGalleryPdfHtml = '';
+            if (collectedReportPhotos.length > 0) {
+                let cardsHtml = '';
+                collectedReportPhotos.forEach((entry, idx) => {
+                    const isLandscape = entry.photo.orientation === 'landscape';
+                    const imgWidth = isLandscape ? '520px' : '347px';
+                    const imgHeight = isLandscape ? '347px' : '520px';
+
+                    cardsHtml += `
+                        <div style="page-break-inside: avoid; break-inside: avoid; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; margin-bottom: 14px; background-color: #f8fafc; text-align: center;">
+                            <div style="text-align: left; margin-bottom: 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px;">
+                                <strong style="font-size: 10px; color: #002B49;">FOTO ${idx + 1}: ${entry.title}</strong>
+                                ${entry.subtitle ? `<p style="font-size: 9px; color: #475569; margin: 2px 0 0 0;">${entry.subtitle}</p>` : ''}
+                            </div>
+                            <img src="${entry.photo.src}" style="width: ${imgWidth}; max-width: 100%; height: ${imgHeight}; object-fit: cover; border-radius: 4px; border: 1px solid #94a3b8; display: inline-block;" />
+                            <div style="font-size: 8px; color: #64748b; margin-top: 4px;">Formato: ${entry.photo.ratioLabel}</div>
+                        </div>
+                    `;
+                });
+
+                photoGalleryPdfHtml = `
+                    <div style="margin-top: 14px; margin-bottom: 12px;">
+                        <h2 style="font-size: 11px; font-weight: bold; color: #002B49; margin: 0 0 8px 0; padding-bottom: 4px; border-bottom: 2px solid #002B49; text-transform: uppercase;">
+                            REGISTRO FOTOGRÁFICO DA EXECUÇÃO (${collectedReportPhotos.length} ${collectedReportPhotos.length === 1 ? 'FOTO' : 'FOTOS'})
+                        </h2>
+                        ${cardsHtml}
+                    </div>
+                `;
+            }
 
             const reportEl = document.getElementById('pdfReportElement');
             reportEl.innerHTML = `
@@ -1374,9 +1228,9 @@
                             <p style="font-size: 9px; color: #475569; margin: 1px 0 0 0;">TEL: (22) 99961-5971 | E-mail: admfrservicos@gmail.com</p>
                         </td>
                         <td style="vertical-align: top; text-align: right; width: 195px;">
-                            <span style="font-size: 9px; font-weight: bold; background-color: #002B49; color: #ffffff; padding: 4px 8px; border-radius: 4px; display: inline-block;">${reportBadgeTitle}</span>
-                            ${showCliente ? `<p style="font-size: 9px; color: #334155; font-weight: bold; margin: 5px 0 0 0;">OS: ${numeroOs}</p>` : ''}
-                            ${showEncerramento ? `<p style="font-size: 9px; color: #64748b; margin: 2px 0 0 0;">DATA: ${dataManutencao}</p>` : ''}
+                            <span style="font-size: 9.5px; font-weight: bold; background-color: #002B49; color: #ffffff; padding: 4px 8px; border-radius: 4px; display: inline-block;">${reportBadgeTitle}</span>
+                            <p style="font-size: 9px; color: #64748b; margin: 6px 0 0 0;">DATA: ${dataManutencao}</p>
+                            ${numeroOs !== '-' ? `<p style="font-size: 9px; color: #0284c7; font-weight: bold; margin: 2px 0 0 0;">OS: ${numeroOs}</p>` : ''}
                         </td>
                     </tr>
                 </table>
@@ -1390,6 +1244,8 @@
                 ${hvacSectionHtml}
 
                 ${totalOrcamentoHtml}
+
+                ${photoGalleryPdfHtml}
 
                 ${encerramentoSectionPdfHtml}
 
@@ -1413,12 +1269,12 @@
 
             try {
                 const element = document.getElementById('pdfReportElement');
-                const cliente = document.getElementById('cliente').value || 'Predial';
+                const tag = document.getElementById('tag').value || currentPdfScopeLabel;
                 const dataManutencao = document.getElementById('dataManutencao').value || 'hoje';
 
                 const opt = {
                     margin:       [6, 6, 6, 6],
-                    filename:     `Relatorio_FRL_${currentPdfScopeLabel}_${cliente.replace(/[^a-zA-Z0-9]/g, '_')}_${dataManutencao}.pdf`,
+                    filename:     `Checklist_FRL_${tag.replace(/[^a-zA-Z0-9]/g, '_')}_${dataManutencao}.pdf`,
                     image:        { type: 'jpeg', quality: 0.98 },
                     html2canvas:  { scale: 2, useCORS: true, allowTaint: true, scrollX: 0, scrollY: 0 },
                     jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
@@ -1427,12 +1283,251 @@
                 await html2pdf().set(opt).from(element).save();
             } catch (err) {
                 console.error('Erro ao baixar PDF:', err);
-                showCustomAlert('Não foi possível baixar diretamente. Clique no botão "Imprimir" ao lado e selecione "Salvar como PDF".');
+                showCustomAlert('Não foi possível baixar diretamente. Toque em "Imprimir" e escolha "Salvar como PDF".');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = originalBtnHtml;
             }
         }
+
+        function formatCurrencyInput(input) {
+            let value = input.value.replace(/\D/g, '');
+            if (!value) {
+                input.value = '';
+                return;
+            }
+            value = (parseInt(value, 10) / 100).toFixed(2);
+            value = value.replace('.', ',');
+            value = value.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
+            input.value = 'R$ ' + value;
+        }
+
+        function parseCurrencyToFloat(str) {
+            if (!str) return 0;
+            const cleaned = str.replace(/[^\d,]/g, '').replace(',', '.');
+            const num = parseFloat(cleaned);
+            return isNaN(num) ? 0 : num;
+        }
+
+        function formatFloatToBRL(num) {
+            return 'R$ ' + num.toFixed(2).replace('.', ',').replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
+        }
+
+        function openSideDrawer() {
+            const overlay = document.getElementById('sideDrawerOverlay');
+            const drawer = document.getElementById('sideDrawer');
+            if (overlay) overlay.classList.remove('hidden');
+            if (drawer) drawer.classList.remove('-translate-x-full');
+        }
+
+        function closeSideDrawer() {
+            const overlay = document.getElementById('sideDrawerOverlay');
+            const drawer = document.getElementById('sideDrawer');
+            if (overlay) overlay.classList.add('hidden');
+            if (drawer) drawer.classList.add('-translate-x-full');
+        }
+
+        function navigateToSection(sectionId, keyId) {
+            closeSideDrawer();
+            if (keyId) {
+                const checkbox = document.getElementById(`toggle_${keyId}`);
+                if (checkbox && !checkbox.checked) {
+                    checkbox.checked = true;
+                    toggleCategorySection(keyId, true);
+                }
+            }
+            const el = document.getElementById(sectionId);
+            if (el) {
+                setTimeout(() => {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 120);
+            }
+        }
+
+        function navigateToCategory(catId) {
+            closeSideDrawer();
+            const checkbox = document.getElementById(`toggle_${catId}`);
+            if (checkbox && !checkbox.checked) {
+                checkbox.checked = true;
+                toggleCategorySection(catId, true);
+            }
+            const el = document.getElementById(`sec-cat-${catId}`);
+            if (el) {
+                setTimeout(() => {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 120);
+            }
+        }
+
+        function toggleCategorySection(catId, isEnabled) {
+            const content = document.getElementById(`content_${catId}`);
+            const badge = document.getElementById(`drawerBadge_${catId}`);
+            const hint = document.getElementById(`statusHint_${catId}`);
+
+            if (content) {
+                if (isEnabled) {
+                    content.classList.remove('hidden');
+                } else {
+                    content.classList.add('hidden');
+                }
+            }
+
+            if (hint) {
+                if (isEnabled) {
+                    hint.innerText = 'Habilitado — clique na chave para minimizar';
+                    hint.classList.remove('text-slate-400');
+                    hint.classList.add('text-sky-600', 'font-medium');
+                } else {
+                    hint.innerText = 'Minimizado — ative a chave para preencher';
+                    hint.classList.remove('text-sky-600', 'font-medium');
+                    hint.classList.add('text-slate-400');
+                }
+            }
+
+            if (badge) {
+                if (isEnabled) {
+                    badge.innerText = 'Ativo';
+                    badge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold';
+                } else {
+                    badge.innerText = 'Oculto';
+                    badge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-slate-400';
+                }
+            }
+        }
+
+        function handleLogoError(img) {
+            if (!img) return;
+            const parent = img.parentElement;
+            img.remove();
+            if (parent) {
+                const menuBtn = parent.querySelector('button');
+                const fallbackHtml = `<div class="w-10 h-10 bg-sky-500 rounded-xl flex items-center justify-center font-bold text-white text-lg shadow-md">FRL</div>`;
+                if (menuBtn) {
+                    menuBtn.insertAdjacentHTML('afterend', fallbackHtml);
+                } else {
+                    parent.insertAdjacentHTML('afterbegin', fallbackHtml);
+                }
+            }
+        }
+
+        function renderPredialCategories() {
+            const wrapper = document.getElementById('predialCategoriesWrapper');
+            if (!wrapper) return;
+            wrapper.innerHTML = '';
+
+            predialCategories.forEach(cat => {
+                let tasksHtml = '';
+                cat.tasks.forEach(task => {
+                    tasksHtml += `
+                        <div class="p-3 sm:p-4 bg-slate-50/80 rounded-2xl border border-slate-200/80 space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="text-xs font-bold ${cat.accentBg} ${cat.accentText} px-2 py-0.5 rounded-md uppercase">${task.letter})</span>
+                                <p class="text-xs sm:text-sm font-semibold text-slate-800 flex-1 leading-snug">${task.text}</p>
+                            </div>
+
+                            <div class="flex items-center gap-2 pt-1">
+                                <label class="flex-1 cursor-pointer">
+                                    <input type="radio" name="predial_status_${task.index}" value="OK" onchange="updateCategoryProgress('${cat.id}')" class="peer hidden">
+                                    <div class="py-1.5 px-2 text-center text-xs font-bold rounded-xl border border-slate-200 bg-white text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition-all shadow-sm">
+                                        ✓ OK
+                                    </div>
+                                </label>
+                                <label class="flex-1 cursor-pointer">
+                                    <input type="radio" name="predial_status_${task.index}" value="NÃO OK" onchange="updateCategoryProgress('${cat.id}')" class="peer hidden">
+                                    <div class="py-1.5 px-2 text-center text-xs font-bold rounded-xl border border-slate-200 bg-white text-slate-600 peer-checked:bg-red-600 peer-checked:text-white peer-checked:border-red-600 transition-all shadow-sm">
+                                        ✕ NÃO OK
+                                    </div>
+                                </label>
+                                <label class="flex-1 cursor-pointer">
+                                    <input type="radio" name="predial_status_${task.index}" value="N/A" onchange="updateCategoryProgress('${cat.id}')" class="peer hidden">
+                                    <div class="py-1.5 px-2 text-center text-xs font-bold rounded-xl border border-slate-200 bg-white text-slate-600 peer-checked:bg-slate-500 peer-checked:text-white peer-checked:border-slate-500 transition-all shadow-sm">
+                                        – N/A
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                                <div>
+                                    <input type="text" id="predial_obs_${task.index}" placeholder="${task.placeholder}" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <input type="text" id="predial_orcamento_${task.index}" inputmode="numeric" placeholder="Orçamento R$ 0,00" oninput="formatCurrencyInput(this)" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none font-medium text-slate-700">
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between bg-white p-2 rounded-xl border border-slate-200">
+                                <label class="cursor-pointer inline-flex items-center space-x-1.5 text-xs text-sky-600 font-semibold hover:text-sky-700">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h0.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                    <span>Anexar Foto da Execução</span>
+                                    <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleItemPhoto('predial', ${task.index}, this)">
+                                </label>
+
+                                <div id="predialPhotoPreviewContainer_${task.index}" class="hidden flex items-center space-x-2">
+                                    <img id="predialPhotoPreview_${task.index}" class="w-8 h-8 object-cover rounded-lg border border-slate-300" alt="Foto execução">
+                                    <button type="button" onclick="removeItemPhoto('predial', ${task.index})" class="text-red-500 hover:text-red-700 text-xs font-bold px-1">✕</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                const sectionHtml = `
+                    <section id="sec-cat-${cat.id}" class="scroll-mt-20 bg-white rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 shadow-sm border border-slate-200/80 transition-all">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center space-x-2.5 min-w-0">
+                                <div class="p-2 ${cat.accentBg} ${cat.accentText} rounded-xl text-lg leading-none shrink-0">
+                                    ${cat.icon}
+                                </div>
+                                <div class="min-w-0">
+                                    <h2 class="font-bold text-slate-800 text-sm sm:text-base uppercase tracking-wide leading-tight truncate">${cat.title}</h2>
+                                    <p class="text-[11px] text-slate-400 leading-tight truncate">${cat.subtitle}</p>
+                                </div>
+                            </div>
+
+                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                <input type="checkbox" id="toggle_${cat.id}" class="sr-only peer" onchange="toggleCategorySection('${cat.id}', this.checked)">
+                                <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 ${cat.ringColor} rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all ${cat.peerColor}"></div>
+                                <span class="ml-2 text-xs font-bold text-slate-700 hidden sm:inline">Habilitar</span>
+                            </label>
+                        </div>
+
+                        <div id="content_${cat.id}" class="hidden mt-3.5 pt-3.5 border-t border-slate-100 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-slate-500">Marque o status e anexe fotos se necessário:</span>
+                                <span id="progress_${cat.id}" class="text-xs font-bold ${cat.accentText} ${cat.accentBg} px-2.5 py-1 rounded-full border ${cat.accentBorder}">0 / ${cat.tasks.length} Verificados</span>
+                            </div>
+
+                            <div class="space-y-4">
+                                ${tasksHtml}
+                            </div>
+
+                            <div class="pt-3 border-t border-slate-100">
+                                <button type="button" onclick="openPdfModal('${cat.id}')" class="w-full py-2.5 px-4 ${cat.accentBg} hover:opacity-90 ${cat.accentText} font-bold text-xs rounded-xl border ${cat.accentBorder} flex items-center justify-center gap-2 transition-all">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                    <span>GERAR PDF SOMENTE DE ${cat.title.toUpperCase()}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                `;
+                wrapper.insertAdjacentHTML('beforeend', sectionHtml);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPredialCategories();
+            renderMaintenanceItems();
+            renderInstallationItems();
+
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('dataManutencao');
+            if (dateInput) dateInput.value = today;
+
+            if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+                const btn = document.getElementById('topInstallBtn');
+                if (btn) btn.style.display = 'none';
+            }
+        });
     </script>
 </body>
 </html>
