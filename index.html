@@ -842,7 +842,103 @@
         }
 
         function removeItemPhoto(section, index) {
-// ... existing code ... -->
+            if (section === 'predial') {
+                delete predialPhotos[index];
+            } else if (section === 'maint') {
+                delete maintPhotos[index];
+            } else {
+                delete instPhotos[index];
+            }
+            const container = document.getElementById(`${section}PhotoPreviewContainer_${index}`);
+            if (container) container.classList.add('hidden');
+        }
+
+        function handleInstallClick() {
+            if (window.deferredPwaPrompt) {
+                window.deferredPwaPrompt.prompt();
+                window.deferredPwaPrompt.userChoice.then(() => {
+                    window.deferredPwaPrompt = null;
+                });
+            } else {
+                openInstallModal();
+            }
+        }
+
+        function openInstallModal() {
+            document.getElementById('installModal').classList.remove('hidden');
+        }
+
+        function closeInstallModal() {
+            document.getElementById('installModal').classList.add('hidden');
+        }
+
+        function showCustomAlert(msg) {
+            document.getElementById('customAlertMessage').innerText = msg;
+            document.getElementById('customAlertModal').classList.remove('hidden');
+        }
+
+        function closeCustomAlert() {
+            document.getElementById('customAlertModal').classList.add('hidden');
+        }
+
+        let currentPdfScopeLabel = 'Relatorio_Completo';
+
+        function openPdfModal(scope = 'ALL') {
+            const showCliente = document.getElementById('toggle_cliente')?.checked || false;
+            const showLocal = document.getElementById('toggle_local')?.checked || false;
+            const showEncerramento = document.getElementById('toggle_encerramento')?.checked || false;
+
+            const cliente = document.getElementById('cliente').value || '-';
+            const telefone = document.getElementById('telefone').value || '-';
+            const endereco = document.getElementById('endereco').value || '-';
+            const responsavel = document.getElementById('responsavel').value || '-';
+            const numeroOs = document.getElementById('numeroOs').value || '-';
+
+            const numeroSala = document.getElementById('numeroSala').value || '-';
+            const tag = document.getElementById('tag').value || '-';
+            const tipoAtendimento = document.getElementById('tipoAtendimento').value || '-';
+            const equipamento = document.getElementById('equipamento').value || '-';
+
+            const modelo = document.getElementById('modelo').value || '-';
+            const numeroSerie = document.getElementById('numeroSerie').value || '-';
+            const btus = document.getElementById('btus').value || '-';
+            const gasRefrigerante = document.getElementById('gasRefrigerante').value || '-';
+
+            const nomeTecnico = document.getElementById('nomeTecnico').value || '-';
+            const nomeCliente = document.getElementById('nomeCliente').value || '-';
+
+            const dataManutencaoRaw = document.getElementById('dataManutencao').value;
+            const dataManutencao = dataManutencaoRaw
+                ? new Date(dataManutencaoRaw + 'T00:00:00').toLocaleDateString('pt-BR')
+                : '-';
+            const observacoesGerais = document.getElementById('observacoesGerais').value || 'Sem observações gerais.';
+
+            let selectedPredialCats = [];
+            let includeHvac = false;
+            let reportBadgeTitle = 'RELATÓRIO TÉCNICO';
+
+            if (scope === 'ALL') {
+                selectedPredialCats = predialCategories.filter(c => document.getElementById(`toggle_${c.id}`)?.checked);
+                includeHvac = document.getElementById('toggle_hvac')?.checked || false;
+                currentPdfScopeLabel = 'Completo';
+
+                if (selectedPredialCats.length === 0 && !includeHvac) {
+                    showCustomAlert('Habilite pelo menos uma categoria de serviço antes de gerar o relatório completo.');
+                    return;
+                }
+            } else if (scope === 'hvac') {
+                includeHvac = true;
+                reportBadgeTitle = 'RELATÓRIO - AR-CONDICIONADO';
+                currentPdfScopeLabel = 'Ar_Condicionado';
+            } else {
+                const targetCat = predialCategories.find(c => c.id === scope);
+                if (targetCat) {
+                    selectedPredialCats = [targetCat];
+                    reportBadgeTitle = `RELATÓRIO - ${targetCat.title.toUpperCase()}`;
+                    currentPdfScopeLabel = targetCat.title;
+                }
+            }
+
             let totalOrcamento = 0;
 
             let predialTablesHtml = '';
